@@ -1,0 +1,41 @@
+# Policy Configuration for Secure Backup System
+# Schema theo đề bài Module 4
+
+# User to Role Mapping
+# Format: osUserName -> role
+users:
+  alice: admin
+  quangqv: operator
+  bob: operator
+  setsuna: auditor
+
+# Role Definitions
+# admin: Full access to all commands
+# operator: Cannot init, but can backup/restore/verify
+# auditor: Read-only, can only list/verify/audit
+roles:
+  admin:
+    - init
+    - backup
+    - list-snapshots
+    - verify
+    - restore
+    - audit-verify
+  
+  operator:
+    - backup
+    - list-snapshots
+    - verify
+    - restore
+    - audit-verify
+  
+  auditor:
+    - list-snapshots
+    - verify
+    - audit-verify
+
+# Optional settings
+settings:
+  audit_enabled: true
+  max_snapshot_size_gb: 100
+  retention_days: 30
